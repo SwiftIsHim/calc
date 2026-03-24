@@ -1,15 +1,14 @@
 import { useState } from "react";
 import "./Calculator.css";
+import AddButton from "./AddButton";
+import SubtractButton from "./SubtractButton";
+import MultiplyButton from "./MultiplyButton";
+import DivideButton from "./DivideButton";
 
 const Calculator = () => {
   const [num1, setNum1] = useState<number>(0);
   const [num2, setNum2] = useState<number>(0);
   const [result, setResult] = useState<number>(0);
-
-  const add = () => setResult(num1 + num2);
-  const subtract = () => setResult(num1 - num2);
-  const multiply = () => setResult(num1 * num2);
-  const divide = () => setResult(num1 / num2);
 
   return (
     <div className="calculator-container">
@@ -35,18 +34,10 @@ const Calculator = () => {
         </div>
 
         <div className="button-group">
-          <button className="calc-button" onClick={add}>
-            +
-          </button>
-          <button className="calc-button" onClick={subtract}>
-            −
-          </button>
-          <button className="calc-button" onClick={multiply}>
-            ×
-          </button>
-          <button className="calc-button" onClick={divide}>
-            ÷
-          </button>
+          <AddButton num1={num1} num2={num2} onResult={setResult} />
+          <SubtractButton num1={num1} num2={num2} onResult={setResult} />
+          <MultiplyButton num1={num1} num2={num2} onResult={setResult} />
+          <DivideButton num1={num1} num2={num2} onResult={setResult} />
         </div>
 
         <div className="result-container">
